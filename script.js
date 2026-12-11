@@ -494,6 +494,11 @@
     runAttempt();
   });
 
+  // Touch drags fire no click, so a stale flag would swallow the next tap.
+  scene.addEventListener("pointerdown", () => {
+    state.suppressClick = false;
+  });
+
   umbrellaHitArea.addEventListener("pointerdown", (event) => {
     if (state.busy || !state.raining) return;
     state.pointer = {
